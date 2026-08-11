@@ -1,48 +1,5 @@
 return {
-  -- Git hunk state. The sign column is off (options.lua), so hunks are shown
-  -- by highlighting the line *number* instead of a gutter sign.
-  {
-    "lewis6991/gitsigns.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {
-      signcolumn = false,
-      numhl = true,
-      current_line_blame = false,
-      current_line_blame_opts = { delay = 300, virt_text_pos = "eol" },
-      on_attach = function(buf)
-        local gs = require("gitsigns")
-        local function map(keys, fn, desc, mode)
-          vim.keymap.set(mode or "n", keys, fn, { buffer = buf, desc = "Git: " .. desc })
-        end
-
-        map("]h", function()
-          if vim.wo.diff then
-            vim.cmd.normal({ "]c", bang = true })
-          else
-            gs.nav_hunk("next")
-          end
-        end, "Next hunk")
-
-        map("[h", function()
-          if vim.wo.diff then
-            vim.cmd.normal({ "[c", bang = true })
-          else
-            gs.nav_hunk("prev")
-          end
-        end, "Previous hunk")
-
-        map("<leader>gp", gs.preview_hunk, "Preview hunk")
-        map("<leader>gs", gs.stage_hunk, "Stage hunk")
-        map("<leader>gr", gs.reset_hunk, "Reset hunk")
-        map("<leader>gS", gs.stage_buffer, "Stage buffer")
-        map("<leader>gd", gs.diffthis, "Diff this")
-        map("<leader>gb", function()
-          gs.blame_line({ full = true })
-        end, "Blame line")
-        map("<leader>gB", gs.toggle_current_line_blame, "Toggle line blame")
-      end,
-    },
-  },
+  -- gitsigns and diffview live in plugins/git.lua.
 
   -- A real diagnostics list matters more than usual without a sign column.
   {

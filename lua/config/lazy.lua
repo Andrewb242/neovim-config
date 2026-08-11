@@ -21,8 +21,7 @@ require("lazy").setup({
   spec = {
     { import = "plugins" }, -- Automatically loads every .lua file in lua/plugins/
   },
-  -- No colorscheme plugin here on purpose; keep lazy from loading one.
-  install = { colorscheme = { "default" } },
+  install = { colorscheme = { "gruvbox" } },
   checker = { enabled = false },
   change_detection = { notify = false },
   performance = {

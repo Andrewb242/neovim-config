@@ -9,7 +9,6 @@ return {
     keymap = { preset = "default" },
 
     appearance = {
-      -- No colorscheme plugin here, so lean on the terminal's own colours.
       nerd_font_variant = "mono",
     },
 

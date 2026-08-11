@@ -6,7 +6,6 @@ return {
     vim.opt.timeoutlen = 300 -- Popup appears after 300ms
   end,
   opts = {
-    -- No colorscheme plugin, so keep the popup plain.
     preset = "classic",
     icons = { mappings = false },
     spec = {
