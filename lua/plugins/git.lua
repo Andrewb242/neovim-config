@@ -1,47 +1,58 @@
 return {
   -- Git hunk state. The sign column is off (options.lua), so hunks are shown
   -- by highlighting the line *number* instead of a gutter sign.
+  --
+  -- No blame here: mini.diff (unlike gitsigns) has no blame_line or
+  -- current_line_blame -- <leader>gb/<leader>gB are just gone, not replaced.
   {
-    "lewis6991/gitsigns.nvim",
+    "nvim-mini/mini.diff",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
-      signcolumn = false,
-      numhl = true,
-      current_line_blame = false,
-      current_line_blame_opts = { delay = 300, virt_text_pos = "eol" },
-      on_attach = function(buf)
-        local gs = require("gitsigns")
-        local function map(keys, fn, desc, mode)
-          vim.keymap.set(mode or "n", keys, fn, { buffer = buf, desc = "Git: " .. desc })
-        end
-
-        map("]h", function()
-          if vim.wo.diff then
-            vim.cmd.normal({ "]c", bang = true })
-          else
-            gs.nav_hunk("next")
-          end
-        end, "Next hunk")
-
-        map("[h", function()
-          if vim.wo.diff then
-            vim.cmd.normal({ "[c", bang = true })
-          else
-            gs.nav_hunk("prev")
-          end
-        end, "Previous hunk")
-
-        map("<leader>gp", gs.preview_hunk, "Preview hunk")
-        map("<leader>gs", gs.stage_hunk, "Stage hunk")
-        map("<leader>gr", gs.reset_hunk, "Reset hunk")
-        map("<leader>gS", gs.stage_buffer, "Stage buffer")
-        map("<leader>gd", gs.diffthis, "Diff this")
-        map("<leader>gb", function()
-          gs.blame_line({ full = true })
-        end, "Blame line")
-        map("<leader>gB", gs.toggle_current_line_blame, "Toggle line blame")
-      end,
+      view = { style = "number" },
     },
+    config = function(_, opts)
+      local diff = require("mini.diff")
+      diff.setup(opts)
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("config_minidiff_keys", { clear = true }),
+        callback = function(event)
+          local buf = event.buf
+          local function map(keys, fn, desc, mode)
+            vim.keymap.set(mode or "n", keys, fn, { buffer = buf, desc = "Git: " .. desc })
+          end
+          local function hunk_at_cursor(mode)
+            return function()
+              local line = vim.fn.line(".")
+              diff.do_hunks(buf, mode, { line_start = line, line_end = line })
+            end
+          end
+
+          map("]h", function()
+            if vim.wo.diff then
+              vim.cmd.normal({ "]c", bang = true })
+            else
+              diff.goto_hunk("next")
+            end
+          end, "Next hunk")
+
+          map("[h", function()
+            if vim.wo.diff then
+              vim.cmd.normal({ "[c", bang = true })
+            else
+              diff.goto_hunk("prev")
+            end
+          end, "Previous hunk")
+
+          map("<leader>gp", diff.toggle_overlay, "Preview hunk")
+          map("<leader>gs", hunk_at_cursor("apply"), "Stage hunk")
+          map("<leader>gr", hunk_at_cursor("reset"), "Reset hunk")
+          map("<leader>gS", function()
+            diff.do_hunks(buf, "apply")
+          end, "Stage buffer")
+        end,
+      })
+    end,
   },
 
   -- Whole-tree and historical diffs -- the gap gitsigns leaves. gitsigns is
@@ -75,8 +86,8 @@ return {
       },
     },
     opts = {
-      -- oil.nvim already pulls in nvim-web-devicons, so the file panel's
-      -- filetype icons resolve.
+      -- mini.icons' nvim-web-devicons mock (plugins/tree.lua) covers the
+      -- file panel's filetype icons.
       use_icons = true,
 
       enhanced_diff_hl = true,

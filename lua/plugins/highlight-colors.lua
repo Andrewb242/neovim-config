@@ -1,9 +1,14 @@
 return {
-  "brenoprata10/nvim-highlight-colors",
+  "nvim-mini/mini.hipatterns",
+  event = { "BufReadPre", "BufNewFile" },
   config = function()
-    require("nvim-highlight-colors").setup({
-      render = "background", -- Options: 'background', 'foreground', 'virtual'
-      enable_tailwind = true,
+    local hipatterns = require("mini.hipatterns")
+    hipatterns.setup({
+      highlighters = {
+        -- Tailwind class names (bg-red-500 etc.) had a dedicated toggle in
+        -- nvim-highlight-colors; mini.hipatterns has no built-in equivalent.
+        hex_color = hipatterns.gen_highlighter.hex_color(),
+      },
     })
   end,
 }

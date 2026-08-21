@@ -1,8 +1,19 @@
     return {
+      -- Provides file icons for oil.nvim and telescope. Loaded eagerly
+      -- (oil.nvim is lazy = false too) with an nvim-web-devicons compat
+      -- shim, since oil-git-status and some telescope pickers still call
+      -- require("nvim-web-devicons") directly.
+      {
+        "nvim-mini/mini.icons",
+        lazy = false,
+        config = function()
+          require("mini.icons").setup()
+          require("mini.icons").mock_nvim_web_devicons()
+        end,
+      },
       {
         "stevearc/oil.nvim",
         lazy = false,
-        dependencies = { "nvim-tree/nvim-web-devicons" },
         opts = {
           win_options = { signcolumn = "auto:2" }, -- room for oil-git-status column
         },

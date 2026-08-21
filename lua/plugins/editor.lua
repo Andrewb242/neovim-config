@@ -1,5 +1,5 @@
 return {
-  -- gitsigns and diffview live in plugins/git.lua.
+  -- mini.diff and diffview live in plugins/git.lua.
 
   -- A real diagnostics list matters more than usual without a sign column.
   {
@@ -16,12 +16,11 @@ return {
   },
 
   {
-    "windwp/nvim-autopairs",
+    "nvim-mini/mini.pairs",
     event = "InsertEnter",
-    opts = {
-      check_ts = true,
-      fast_wrap = {},
-    },
+    config = function()
+      require("mini.pairs").setup()
+    end,
   },
 
   -- Pairs with undofile = true in options.lua.
@@ -37,31 +36,21 @@ return {
     end,
   },
 
+  -- Session per cwd, like persistence.nvim: autoread picks up ./Session.vim
+  -- on start, autowrite saves it back on exit. <leader>sl (restore last) and
+  -- <leader>sd (don't save) dropped -- no mini.sessions equivalent; use
+  -- <leader>ss to pick any saved session instead.
   {
-    "folke/persistence.nvim",
+    "nvim-mini/mini.sessions",
     event = "BufReadPre",
-    opts = {},
+    opts = { autoread = true, autowrite = true },
     keys = {
       {
         "<leader>ss",
         function()
-          require("persistence").load()
+          require("mini.sessions").select()
         end,
-        desc = "Restore session for cwd",
-      },
-      {
-        "<leader>sl",
-        function()
-          require("persistence").load({ last = true })
-        end,
-        desc = "Restore last session",
-      },
-      {
-        "<leader>sd",
-        function()
-          require("persistence").stop()
-        end,
-        desc = "Don't save current session",
+        desc = "Select session",
       },
     },
   },

@@ -18,6 +18,8 @@ vim.diagnostic.config({
     source = true,
     header = "",
     prefix = "",
+    wrap = true,
+    max_width = 80,
   },
   virtual_text = {
     spacing = 2,

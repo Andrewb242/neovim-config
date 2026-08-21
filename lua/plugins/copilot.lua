@@ -23,6 +23,13 @@ return {
       end,
       desc = "Toggle Copilot auto-trigger",
     },
+    {
+      "<leader>uC",
+      function()
+        require("copilot.command").toggle()
+      end,
+      desc = "Toggle Copilot",
+    },
   },
   opts = {
     -- The panel is a separate split of 10 alternative completions. The inline
