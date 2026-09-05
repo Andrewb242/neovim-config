@@ -19,9 +19,15 @@ return {
     lazy = false,
     priority = 900, -- Runs right after Gruvbox setup finishes
     config = function()
-      local status, palette = pcall(require, "matugen_base16")
+      local status, matugen = pcall(require, "matugen_base16")
+      local palette = type(matugen) == "table"
+          and (matugen.palette or matugen.base16 or matugen.base_16 or (matugen.base00 and matugen))
+        or nil
+      local has_palette = type(palette) == "table"
+        and vim.tbl_islist(vim.tbl_keys(palette)) == false
+        and palette.base00 ~= nil
 
-      if status then
+      if status and has_palette then
         -- Matugen file found: load mini.base16
         require("mini.base16").setup({
           palette = palette,
