@@ -16,6 +16,7 @@
         lazy = false,
         opts = {
           win_options = { signcolumn = "auto:2" }, -- room for oil-git-status column
+          view_options = { show_hidden = true },
         },
         keys = {
           -- Now appears in your <leader> menu!
